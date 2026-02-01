@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeploySafe - Scan Your Repo Before Deployment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-white">
+    
+    <!-- Navigation -->
+    <nav class="border-b border-gray-800 bg-gray-900/50 backdrop-blur">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
+                        DeploySafe
+                    </span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#features" class="text-gray-300 hover:text-white">Features</a>
+                    <a href="#pricing" class="text-gray-300 hover:text-white">Pricing</a>
+                    <a href="#" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                Scan Your Repo
+                <span class="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
+                    Before Deployment
+                </span>
+            </h1>
+            <p class="text-xl text-gray-400 mb-12 max-w-3xl mx-auto">
+                Get a deployment readiness report in 30 seconds. Catch issues that would break production - before you deploy.
+            </p>
+
+            <!-- Scan Form -->
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-gray-800 p-8 rounded-xl border border-gray-700">
+                    <div class="mb-4">
+                        <label class="block text-left text-sm font-medium text-gray-300 mb-2">
+                            GitHub Repository URL
+                        </label>
+                        <input 
+                            type="text" 
+                            id="repoUrl" 
+                            placeholder="https://github.com/username/repo-name"
+                            class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                    </div>
+                    <button 
+                        id="scanButton"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200"
+                    >
+                        Scan Now - Free
+                    </button>
+                    <p class="text-sm text-gray-500 mt-3">
+                        No signup required • Takes 30 seconds • 3 free scans
+                    </p>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="hidden mt-8">
+                    <div class="bg-gray-800 p-8 rounded-xl border border-gray-700">
+                        <div class="flex items-center justify-center mb-4">
+                            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+                        </div>
+                        <p class="text-gray-400">Scanning repository...</p>
+                        <p class="text-sm text-gray-500 mt-2">This usually takes 20-30 seconds</p>
+                    </div>
+                </div>
+
+                <!-- Results Area -->
+                <div id="resultsArea" class="hidden mt-8">
+                    <!-- Results will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <h2 class="text-3xl font-bold text-center mb-12">What We Check</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <div class="text-3xl mb-4">🚀</div>
+                <h3 class="text-xl font-semibold mb-2">Deployment Files</h3>
+                <p class="text-gray-400">Missing Dockerfile, configs, and build files that break cloud deployment</p>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <div class="text-3xl mb-4">🔒</div>
+                <h3 class="text-xl font-semibold mb-2">Security Issues</h3>
+                <p class="text-gray-400">Hardcoded secrets, API keys, passwords exposed in your code</p>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <div class="text-3xl mb-4">⚡</div>
+                <h3 class="text-xl font-semibold mb-2">Performance</h3>
+                <p class="text-gray-400">Large files, unoptimized assets, slow load times</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Section -->
+    <div id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <h2 class="text-3xl font-bold text-center mb-12">Simple Pricing</h2>
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <!-- Free -->
+            <div class="bg-gray-800 p-8 rounded-xl border border-gray-700">
+                <h3 class="text-xl font-semibold mb-2">Free</h3>
+                <p class="text-4xl font-bold mb-6">$0<span class="text-lg text-gray-400">/mo</span></p>
+                <ul class="space-y-3 mb-8 text-gray-400">
+                    <li>✓ 3 scans per month</li>
+                    <li>✓ Public repos only</li>
+                    <li>✓ Basic checks</li>
+                </ul>
+                <button class="w-full bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-lg">
+                    Get Started
+                </button>
+            </div>
+            <!-- Pro -->
+            <div class="bg-blue-600 p-8 rounded-xl border-2 border-blue-400 relative">
+                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-400 text-blue-900 px-3 py-1 rounded-full text-sm font-semibold">
+                    Most Popular
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Pro</h3>
+                <p class="text-4xl font-bold mb-6">$49<span class="text-lg text-blue-200">/mo</span></p>
+                <ul class="space-y-3 mb-8">
+                    <li>✓ Unlimited scans</li>
+                    <li>✓ Private repos</li>
+                    <li>✓ AI-powered insights</li>
+                    <li>✓ Auto-fix generation</li>
+                    <li>✓ Priority support</li>
+                </ul>
+                <button class="w-full bg-white text-blue-600 font-semibold py-2 rounded-lg hover:bg-blue-50">
+                    Start Free Trial
+                </button>
+            </div>
+            <!-- Agency -->
+            <div class="bg-gray-800 p-8 rounded-xl border border-gray-700">
+                <h3 class="text-xl font-semibold mb-2">Agency</h3>
+                <p class="text-4xl font-bold mb-6">$199<span class="text-lg text-gray-400">/mo</span></p>
+                <ul class="space-y-3 mb-8 text-gray-400">
+                    <li>✓ Everything in Pro</li>
+                    <li>✓ 15 team members</li>
+                    <li>✓ White-label reports</li>
+                    <li>✓ Priority AI</li>
+                </ul>
+                <button class="w-full bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-lg">
+                    Contact Sales
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
