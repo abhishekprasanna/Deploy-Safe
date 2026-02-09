@@ -212,6 +212,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const authNavMobile = document.getElementById('authNavMobile');
         const userNavMobile = document.getElementById('userNavMobile');
         const emailDisplayMobile = document.getElementById('userEmailMobile');
+        const mobileAvatar = document.getElementById('mobileAvatar');
+        const userInitialMobile = document.getElementById('userInitialMobile');
 
         if (token) {
             // Desktop
@@ -223,6 +225,12 @@ document.addEventListener('DOMContentLoaded', function () {
             authNavMobile.classList.add('hidden');
             userNavMobile.classList.remove('hidden');
             emailDisplayMobile.textContent = userEmail;
+
+            // Mobile Avatar Logic
+            if (mobileAvatar && userInitialMobile) {
+                mobileAvatar.classList.remove('hidden');
+                userInitialMobile.textContent = userEmail.charAt(0).toUpperCase();
+            }
         } else {
             // Desktop
             authNav.classList.remove('hidden');
@@ -231,6 +239,11 @@ document.addEventListener('DOMContentLoaded', function () {
             // Mobile
             authNavMobile.classList.remove('hidden');
             userNavMobile.classList.add('hidden');
+
+            // Hide Mobile Avatar
+            if (mobileAvatar) {
+                mobileAvatar.classList.add('hidden');
+            }
         }
     }
 });
