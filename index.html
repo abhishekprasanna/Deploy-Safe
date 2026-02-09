@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,157 +8,336 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="bg-gray-900 text-white">
-    
+
     <!-- Navigation -->
-    <nav class="border-b border-gray-800 bg-gray-900/50 backdrop-blur">
+    <nav class="sticky top-0 z-50 border-b border-gray-800 bg-gray-900/40 backdrop-blur-xl">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
+            <div class="flex justify-between h-20 items-center">
                 <div class="flex items-center">
-                    <span class="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
+                    <span class="text-3xl font-extrabold gradient-text tracking-tight">
                         DeploySafe
                     </span>
                 </div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#features" class="text-gray-300 hover:text-white">Features</a>
-                    <a href="#pricing" class="text-gray-300 hover:text-white">Pricing</a>
-                    <a href="#" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg">Get Started</a>
+                <div class="hidden md:flex space-x-10 items-center">
+                    <a href="#features"
+                        class="text-sm font-medium text-gray-400 hover:text-white transition">Features</a>
+                    <a href="#pricing" class="text-sm font-medium text-gray-400 hover:text-white transition">Pricing</a>
+                    <div id="authNav" class="flex items-center space-x-6">
+                        <button id="navLoginBtn"
+                            class="text-sm font-semibold text-gray-300 hover:text-white transition">Login</button>
+                        <button id="navGetStartedBtn"
+                            class="pulse-glow bg-blue-600 hover:bg-blue-500 text-white px-6 py-2.5 rounded-full text-sm font-bold transition">Get
+                            Started</button>
+                    </div>
+                    <div id="userNav" class="hidden flex items-center space-x-6">
+                        <div
+                            class="flex items-center space-x-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20">
+                            <div class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
+                            <span id="userEmail" class="text-blue-400 text-sm font-medium"></span>
+                        </div>
+                        <button id="logoutBtn"
+                            class="text-gray-400 hover:text-red-400 text-sm font-semibold transition">Logout</button>
+                    </div>
                 </div>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="text-center">
-            <h1 class="text-5xl md:text-6xl font-bold mb-6">
-                Scan Your Repo
-                <span class="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
-                    Before Deployment
-                </span>
+    <div class="relative overflow-hidden pt-24 pb-32">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-600/20 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px]">
+            </div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div
+                class="animate-fade-in inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-8">
+                <span class="flex h-2 w-2 rounded-full bg-blue-500"></span>
+                <span class="text-xs font-semibold text-gray-300 uppercase tracking-widest">New: AI Auto-Fix
+                    Support</span>
+            </div>
+
+            <h1 class="animate-slide-up text-6xl md:text-8xl font-black mb-8 leading-tight tracking-tighter">
+                Scan Your Repo <br />
+                <span class="gradient-text">Before Deployment</span>
             </h1>
-            <p class="text-xl text-gray-400 mb-12 max-w-3xl mx-auto">
-                Get a deployment readiness report in 30 seconds. Catch issues that would break production - before you deploy.
+
+            <p
+                class="animate-slide-up [animation-delay:200ms] text-xl text-gray-400 mb-16 max-w-2xl mx-auto leading-relaxed">
+                Unlock instantaneous deployment reliability. Catch production-breaking bugs
+                <span class="text-white font-medium">in 30 seconds</span>, before they hit your environment.
             </p>
 
             <!-- Scan Form -->
-            <div class="max-w-2xl mx-auto">
-                <div class="bg-gray-800 p-8 rounded-xl border border-gray-700">
-                    <div class="mb-4">
-                        <label class="block text-left text-sm font-medium text-gray-300 mb-2">
-                            GitHub Repository URL
-                        </label>
-                        <input 
-                            type="text" 
-                            id="repoUrl" 
-                            placeholder="https://github.com/username/repo-name"
-                            class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                    </div>
-                    <button 
-                        id="scanButton"
-                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200"
-                    >
-                        Scan Now - Free
-                    </button>
-                    <p class="text-sm text-gray-500 mt-3">
-                        No signup required • Takes 30 seconds • 3 free scans
-                    </p>
-                </div>
-
-                <!-- Loading State -->
-                <div id="loadingState" class="hidden mt-8">
-                    <div class="bg-gray-800 p-8 rounded-xl border border-gray-700">
-                        <div class="flex items-center justify-center mb-4">
-                            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+            <div class="animate-slide-up [animation-delay:400ms] max-w-2xl mx-auto">
+                <div class="glass p-2 rounded-[2rem] shadow-2xl">
+                    <div class="bg-gray-900/50 p-6 md:p-8 rounded-[1.5rem] flex flex-col md:flex-row gap-4 items-end">
+                        <div class="flex-grow w-full">
+                            <label
+                                class="block text-left text-xs font-bold text-gray-500 uppercase tracking-widest mb-3 ml-1">
+                                GitHub Repository URL
+                            </label>
+                            <input type="text" id="repoUrl" placeholder="https://github.com/username/project"
+                                class="w-full px-6 py-4 bg-black/40 border border-white/5 rounded-2xl text-white placeholder-gray-600 focus:outline-none transition-all">
                         </div>
-                        <p class="text-gray-400">Scanning repository...</p>
-                        <p class="text-sm text-gray-500 mt-2">This usually takes 20-30 seconds</p>
+                        <button id="scanButton"
+                            class="w-full md:w-auto bg-white text-black hover:bg-gray-200 font-bold py-4 px-10 rounded-2xl transition duration-300 flex items-center justify-center space-x-2 whitespace-nowrap">
+                            <span>Analyze Repo</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </button>
                     </div>
                 </div>
-
-                <!-- Results Area -->
-                <div id="resultsArea" class="hidden mt-8">
-                    <!-- Results will be inserted here -->
+                <div class="flex items-center justify-center space-x-6 mt-8 text-sm font-medium text-gray-500">
+                    <span class="flex items-center"><svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor"
+                            viewBox="0 0 20 20">
+                            <path
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                        </svg>No signup required</span>
+                    <span class="flex items-center"><svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor"
+                            viewBox="0 0 20 20">
+                            <path
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                        </svg>3 Free scans/mo</span>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Loading State -->
+    <div id="loadingState"
+        class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-md">
+        <div class="text-center">
+            <div class="relative w-24 h-24 mx-auto mb-8">
+                <div class="absolute inset-0 border-4 border-blue-500/20 rounded-full"></div>
+                <div class="absolute inset-0 border-4 border-t-blue-500 rounded-full animate-spin"></div>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">Analyzing Architecture</h3>
+            <p class="text-gray-400">Consulting scanners & identifying weaknesses...</p>
+        </div>
+    </div>
+
+    <!-- Results Area -->
+    <div id="resultsArea" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <!-- Results injected here -->
+    </div>
+
     <!-- Features Section -->
-    <div id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <h2 class="text-3xl font-bold text-center mb-12">What We Check</h2>
+    <div id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 border-t border-white/5">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 tracking-tight">The Deployment Safety System</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">We replicate production environment checks in your development
+                workflow.</p>
+        </div>
         <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
-                <div class="text-3xl mb-4">🚀</div>
-                <h3 class="text-xl font-semibold mb-2">Deployment Files</h3>
-                <p class="text-gray-400">Missing Dockerfile, configs, and build files that break cloud deployment</p>
+            <div class="glass glass-hover p-10 rounded-[2.5rem]">
+                <div
+                    class="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8 border border-blue-500/20">
+                    <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                        </path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Container Validation</h3>
+                <p class="text-gray-400 leading-relaxed">Comprehensive checks for Dockerfiles, entrypoints, and
+                    orchestraton configs.</p>
             </div>
-            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
-                <div class="text-3xl mb-4">🔒</div>
-                <h3 class="text-xl font-semibold mb-2">Security Issues</h3>
-                <p class="text-gray-400">Hardcoded secrets, API keys, passwords exposed in your code</p>
+            <div class="glass glass-hover p-10 rounded-[2.5rem]">
+                <div
+                    class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-8 border border-purple-500/20">
+                    <svg class="w-8 h-8 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                        </path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Secret Detection</h3>
+                <p class="text-gray-400 leading-relaxed">Advanced scanning for hardcoded API keys, certificates, and
+                    environment variables.</p>
             </div>
-            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
-                <div class="text-3xl mb-4">⚡</div>
-                <h3 class="text-xl font-semibold mb-2">Performance</h3>
-                <p class="text-gray-400">Large files, unoptimized assets, slow load times</p>
+            <div class="glass glass-hover p-10 rounded-[2.5rem]">
+                <div
+                    class="w-14 h-14 bg-pink-500/10 rounded-2xl flex items-center justify-center mb-8 border border-pink-500/20">
+                    <svg class="w-8 h-8 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Infrastructure Readiness</h3>
+                <p class="text-gray-400 leading-relaxed">Optimization checks for platform compatibility across AWS, GCP,
+                    and Azure.</p>
             </div>
         </div>
     </div>
 
     <!-- Pricing Section -->
-    <div id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <h2 class="text-3xl font-bold text-center mb-12">Simple Pricing</h2>
-        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+    <div id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 border-t border-white/5">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 tracking-tight">Scale Your Safety</h2>
+            <p class="text-gray-400">Choose the plan that fits your deployment frequency.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
             <!-- Free -->
-            <div class="bg-gray-800 p-8 rounded-xl border border-gray-700">
-                <h3 class="text-xl font-semibold mb-2">Free</h3>
-                <p class="text-4xl font-bold mb-6">$0<span class="text-lg text-gray-400">/mo</span></p>
-                <ul class="space-y-3 mb-8 text-gray-400">
-                    <li>✓ 3 scans per month</li>
-                    <li>✓ Public repos only</li>
-                    <li>✓ Basic checks</li>
-                </ul>
-                <button class="w-full bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-lg">
-                    Get Started
-                </button>
-            </div>
-            <!-- Pro -->
-            <div class="bg-blue-600 p-8 rounded-xl border-2 border-blue-400 relative">
-                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-400 text-blue-900 px-3 py-1 rounded-full text-sm font-semibold">
-                    Most Popular
+            <div class="glass p-12 rounded-[3rem] flex flex-col">
+                <h3 class="text-xl font-semibold mb-2">Developer</h3>
+                <div class="flex items-baseline mb-10">
+                    <span class="text-5xl font-black">$0</span>
+                    <span class="text-gray-500 ml-2">/month</span>
                 </div>
-                <h3 class="text-xl font-semibold mb-2">Pro</h3>
-                <p class="text-4xl font-bold mb-6">$49<span class="text-lg text-blue-200">/mo</span></p>
-                <ul class="space-y-3 mb-8">
-                    <li>✓ Unlimited scans</li>
-                    <li>✓ Private repos</li>
-                    <li>✓ AI-powered insights</li>
-                    <li>✓ Auto-fix generation</li>
-                    <li>✓ Priority support</li>
+                <ul class="space-y-4 mb-12 flex-grow">
+                    <li class="flex items-center text-sm text-gray-300 gap-3"><svg class="w-5 h-5 text-blue-500"
+                            fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                        </svg>3 Scans / month</li>
+                    <li class="flex items-center text-sm text-gray-300 gap-3"><svg class="w-5 h-5 text-blue-500"
+                            fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                        </svg>Public Repositories</li>
                 </ul>
-                <button class="w-full bg-white text-blue-600 font-semibold py-2 rounded-lg hover:bg-blue-50">
-                    Start Free Trial
-                </button>
+                <button
+                    class="cta-signup-btn w-full py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-bold transition">Get
+                    Started</button>
             </div>
-            <!-- Agency -->
-            <div class="bg-gray-800 p-8 rounded-xl border border-gray-700">
-                <h3 class="text-xl font-semibold mb-2">Agency</h3>
-                <p class="text-4xl font-bold mb-6">$199<span class="text-lg text-gray-400">/mo</span></p>
-                <ul class="space-y-3 mb-8 text-gray-400">
-                    <li>✓ Everything in Pro</li>
-                    <li>✓ 15 team members</li>
-                    <li>✓ White-label reports</li>
-                    <li>✓ Priority AI</li>
+
+            <!-- Pro -->
+            <div
+                class="relative bg-gradient-to-b from-blue-600 to-blue-800 p-12 rounded-[3rem] shadow-[0_20px_60px_-15px_rgba(59,130,246,0.6)] flex flex-col scale-105">
+                <div class="absolute -top-5 inset-x-0 flex justify-center">
+                    <span
+                        class="bg-white text-blue-600 text-xs font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg">Most
+                        Popular</span>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Professional</h3>
+                <div class="flex items-baseline mb-10">
+                    <span class="text-5xl font-black">$49</span>
+                    <span class="text-blue-200 ml-2">/month</span>
+                </div>
+                <ul class="space-y-4 mb-12 flex-grow text-blue-50">
+                    <li class="flex items-center text-sm gap-3"><svg class="w-5 h-5" fill="currentColor"
+                            viewBox="0 0 20 20">
+                            <path
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                        </svg>Unlimited Scans</li>
+                    <li class="flex items-center text-sm gap-3"><svg class="w-5 h-5" fill="currentColor"
+                            viewBox="0 0 20 20">
+                            <path
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                        </svg>Private Repositories</li>
+                    <li class="flex items-center text-sm gap-3"><svg class="w-5 h-5" fill="currentColor"
+                            viewBox="0 0 20 20">
+                            <path
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                        </svg>AI Auto-Fixes</li>
                 </ul>
-                <button class="w-full bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-lg">
-                    Contact Sales
-                </button>
+                <button
+                    class="cta-signup-btn w-full py-4 rounded-2xl bg-white text-blue-600 font-black transition shadow-xl hover:scale-[1.02]">Start
+                    Free Trial</button>
+            </div>
+
+            <!-- Agency -->
+            <div class="glass p-12 rounded-[3rem] flex flex-col">
+                <h3 class="text-xl font-semibold mb-2">Enterprise</h3>
+                <div class="flex items-baseline mb-10">
+                    <span class="text-5xl font-black">$199</span>
+                    <span class="text-gray-500 ml-2">/month</span>
+                </div>
+                <ul class="space-y-4 mb-12 flex-grow">
+                    <li class="flex items-center text-sm text-gray-300 gap-3"><svg class="w-5 h-5 text-blue-500"
+                            fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                        </svg>Everything in Pro</li>
+                    <li class="flex items-center text-sm text-gray-300 gap-3"><svg class="w-5 h-5 text-blue-500"
+                            fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                        </svg>Custom Webhooks</li>
+                </ul>
+                <button
+                    class="w-full py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-bold transition">Contact
+                    Us</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modals -->
+    <div id="authModal"
+        class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-xl transition-all duration-300">
+        <div
+            class="auth-card glass max-w-md w-full p-10 rounded-[2.5rem] relative mx-4 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.6)]">
+            <button id="closeModal" class="absolute top-8 right-8 text-gray-500 hover:text-white transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="animate-fade-in">
+                <h2 class="text-3xl font-black mb-2 tracking-tight">Welcome Back</h2>
+                <p class="text-gray-400 mb-10 text-sm font-medium">Continue your deployment security journey.</p>
+                <form id="loginFormElement" class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3 ml-1">Email
+                            Address</label>
+                        <input type="email" id="loginEmail" required
+                            class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-2xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white/10 transition-all">
+                    </div>
+                    <div>
+                        <label
+                            class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3 ml-1">Password</label>
+                        <input type="password" id="loginPassword" required
+                            class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-2xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white/10 transition-all">
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl transition shadow-lg shadow-blue-600/20">Sign
+                        In</button>
+                </form>
+                <p class="mt-8 text-center text-sm text-gray-400 font-medium">
+                    New here? <button id="switchToSignup"
+                        class="text-blue-400 hover:text-blue-300 font-bold ml-1">Create Account</button>
+                </p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="hidden animate-fade-in">
+                <h2 class="text-3xl font-black mb-2 tracking-tight">Create Account</h2>
+                <p class="text-gray-400 mb-10 text-sm font-medium">Start your free 3 scans today.</p>
+                <form id="signupFormElement" class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3 ml-1">Email
+                            Address</label>
+                        <input type="email" id="signupEmail" required
+                            class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-2xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white/10 transition-all">
+                    </div>
+                    <div>
+                        <label
+                            class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3 ml-1">Password</label>
+                        <input type="password" id="signupPassword" required
+                            class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-2xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white/10 transition-all">
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl transition shadow-lg shadow-blue-600/20">Create
+                        Account</button>
+                </form>
+                <p class="mt-8 text-center text-sm text-gray-400 font-medium">
+                    Already have an account? <button id="switchToLogin"
+                        class="text-blue-400 hover:text-blue-300 font-bold ml-1">Login</button>
+                </p>
             </div>
         </div>
     </div>
 
     <script src="app.js"></script>
 </body>
+
 </html>
