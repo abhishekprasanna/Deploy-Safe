@@ -19,9 +19,19 @@ document.addEventListener('DOMContentLoaded', function () {
     const switchToSignup = document.getElementById('switchToSignup');
     const switchToLogin = document.getElementById('switchToLogin');
 
+    // Nav Buttons
     const navLoginBtn = document.getElementById('navLoginBtn');
     const navGetStartedBtn = document.getElementById('navGetStartedBtn');
     const logoutBtn = document.getElementById('logoutBtn');
+
+    // Mobile Nav Elements
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    const closeIcon = document.getElementById('closeIcon');
+    const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+    const mobileSignupBtn = document.getElementById('mobileSignupBtn');
+    const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
 
     const loginFormElement = document.getElementById('loginFormElement');
     const signupFormElement = document.getElementById('signupFormElement');
@@ -30,6 +40,14 @@ document.addEventListener('DOMContentLoaded', function () {
     checkAuthStatus();
 
     // --- Event Listeners ---
+
+    // Mobile Menu Toggle
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+    // Close mobile menu when links are clicked
+    document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => toggleMobileMenu(false));
+    });
 
     // Scanning
     scanButton.addEventListener('click', async function () {
@@ -52,9 +70,20 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.key === 'Enter') scanButton.click();
     });
 
-    // Modal Toggles
+    // Modal Toggles (Desktop)
     navLoginBtn.addEventListener('click', () => showModal('login'));
     navGetStartedBtn.addEventListener('click', () => showModal('signup'));
+
+    // Modal Toggles (Mobile)
+    mobileLoginBtn.addEventListener('click', () => {
+        toggleMobileMenu(false);
+        showModal('login');
+    });
+    mobileSignupBtn.addEventListener('click', () => {
+        toggleMobileMenu(false);
+        showModal('signup');
+    });
+
     closeModal.addEventListener('click', hideModal);
 
     // Pricing CTA buttons
@@ -69,8 +98,26 @@ document.addEventListener('DOMContentLoaded', function () {
     signupFormElement.addEventListener('submit', handleSignup);
     loginFormElement.addEventListener('submit', handleLogin);
     logoutBtn.addEventListener('click', handleLogout);
+    mobileLogoutBtn.addEventListener('click', () => {
+        toggleMobileMenu(false);
+        handleLogout();
+    });
 
     // --- Functions Scope ---
+
+    function toggleMobileMenu(forceState) {
+        const isOpen = typeof forceState === 'boolean' ? !forceState : mobileMenu.classList.contains('hidden');
+
+        if (isOpen) {
+            mobileMenu.classList.remove('hidden');
+            menuIcon.classList.add('hidden');
+            closeIcon.classList.remove('hidden');
+        } else {
+            mobileMenu.classList.add('hidden');
+            menuIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+        }
+    }
 
     function showModal(type) {
         authModal.classList.remove('hidden');
@@ -155,17 +202,35 @@ document.addEventListener('DOMContentLoaded', function () {
     async function checkAuthStatus() {
         const token = localStorage.getItem('token');
         const userEmail = localStorage.getItem('userEmail');
+
+        // Desktop Elements
         const authNav = document.getElementById('authNav');
         const userNav = document.getElementById('userNav');
         const emailDisplay = document.getElementById('userEmail');
 
+        // Mobile Elements
+        const authNavMobile = document.getElementById('authNavMobile');
+        const userNavMobile = document.getElementById('userNavMobile');
+        const emailDisplayMobile = document.getElementById('userEmailMobile');
+
         if (token) {
+            // Desktop
             authNav.classList.add('hidden');
             userNav.classList.remove('hidden');
             emailDisplay.textContent = userEmail;
+
+            // Mobile
+            authNavMobile.classList.add('hidden');
+            userNavMobile.classList.remove('hidden');
+            emailDisplayMobile.textContent = userEmail;
         } else {
+            // Desktop
             authNav.classList.remove('hidden');
             userNav.classList.add('hidden');
+
+            // Mobile
+            authNavMobile.classList.remove('hidden');
+            userNavMobile.classList.add('hidden');
         }
     }
 });
